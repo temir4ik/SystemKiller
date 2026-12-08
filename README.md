@@ -3,7 +3,7 @@
 Android power tool that works through **Shizuku** (ADB-level access, no root) or **root**
 (Magisk / KernelSU / su).
 
-`com.justalive.systemkiller` · Android 7.0+ (API 24) · English / Русский · Material 3 UI
+`com.justalive.systemkiller` · Android 12.0+ (API 31+) · English / Русский · Material 3 UI
 
 ## Features
 
