@@ -1,40 +1,58 @@
 # SystemKiller
 
-Android-приложение для отключения и включения приложений через **Shizuku** или **Root (su)**.
+Android power tool that works through **Shizuku** (ADB-level access, no root) or **root**
+(Magisk / KernelSU / su).
 
-Пакет: `com.justalive.systemkiller`
+`com.justalive.systemkiller` · Android 7.0+ (API 24) · English / Русский · Material 3 UI
 
-## Возможности
+## Features
 
-- плиточное меню: отключатор приложений, терминал, проводник;
-- список установленных приложений, поиск и фильтры: все / системные / пользовательские / отключённые;
-- переключатель «включено / отключено» с подтверждением;
-- отдельное предупреждение для пакетов, критичных для загрузки системы;
-- командная строка для ADB-команд с историей и выводом результата;
-- проводник по системным папкам: просмотр, предпросмотр файлов, экспорт в Downloads;
-- два способа доступа:
-  - **Shizuku** — доступ уровня ADB без Root;
-  - **Root** — команда `su`;
-- интерфейс на английском и русском, язык выбирается в настройках;
-- светлая и тёмная тема (или как в системе), оформление в стиле Material 3.
+- **App disabler** – enable or disable any installed app (`pm enable` / `pm disable-user`),
+  with search and filters (all / system / user / disabled). Boot-critical packages get an
+  extra warning.
+- **Restore all** – re-enable every app disabled for user 0 with one tap.
+- **APK export** – long-press an app to copy its base and split APKs to
+  `Downloads/SystemKillerBackup/<package>/`, copy the package name or open app info.
+- **Terminal** – run `adb shell` commands with command history and output.
+- **File explorer** – browse system folders, preview text files, export files to Downloads
+  and copy paths.
+- **Process stopper** – list running processes, search them and stop one. Root mode sends
+  `kill -9`; on Shizuku it falls back to `am force-stop`. If you stopped an important
+  system process, reboot the device.
+- **Logs** – every action with a Done/Error status and the reason of the error; errors are
+  highlighted in red.
+- **Access check** – on launch the app checks Shizuku/root access and shows a dismissible
+  banner if neither is available.
+- **Themes and language** – light / dark / system theme, English or Russian.
+- **First-run warning** – a safety notice before using the tool.
 
-## Требования
+## Access modes
 
-- Android 7.0+ (API 24);
-- запущенный Shizuku (через беспроводную отладку) или Root-доступ.
+- **Shizuku** – install Shizuku, start it via wireless debugging, then grant permission in
+  the app settings.
+- **Root** – grant superuser access to SystemKiller in Magisk, KernelSU or a similar
+  manager.
 
-## Сборка
+Both modes are used through the same shell: Shizuku runs commands as the `shell` user,
+root runs them as `su`.
+
+## Build
+
+Requirements: JDK 17, Android SDK with `platforms;android-34` and `build-tools;34.0.0`.
 
 ```sh
-./build.sh
+ANDROID_SDK=/path/to/android-sdk ./build.sh
 ```
 
-Скрипт использует Android SDK (`/root/android-sdk`), собирает ресурсы через `aapt2`,
-компилирует Java, делает dex через `d8`, подписывает APK отладочным ключом.
+The script compiles resources with `aapt2`, compiles Java, dexes with `d8`, aligns and
+signs the APK with a debug key.
 
-Результат: `SystemKiller.apk`.
+## Safety
 
-## Примечание
+SystemKiller can disable system components and run commands as root. Disabling critical
+packages may make the device unbootable or cut off access to your data. Use at your own
+risk.
 
-Приложение не отключает само себя. Отключение критичных системных компонентов
-может привести к невозможности загрузить устройство — используйте осторожно.
+## Credits
+
+Uses the [Shizuku API](https://github.com/RikkaApps/Shizuku-API) (MIT License).
